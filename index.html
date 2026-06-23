@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Sembako Iffay - Premium Baking Ingredients</title>
+    
+    <!-- Google Fonts untuk font yang estetik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- 🎨 KODE CSS INTERNAL (Tema: Coklat, Cream, Putih) -->
+    <style>
+        :root {
+            --coklat-tua: #4A3525;
+            --coklat-susu: #8C6239;
+            --cream-muda: #FDFBF7;
+            --cream-hangat: #E6D5B8;
+            --putih: #FFFFFF;
+            --abu-abu: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--cream-muda);
+            color: var(--coklat-tua);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: var(--putih);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            box-shadow: 0 2px 10px rgba(74, 53, 37, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--coklat-tua);
+        }
+
+        .logo span {
+            color: var(--coklat-susu);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--coklat-tua);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--coklat-susu);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-count {
+            background-color: var(--coklat-susu);
+            color: var(--putih);
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+        }
+
+        .login-btn {
+            background-color: var(--coklat-tua);
+            color: var(--putih);
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: var(--coklat-susu);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 8%;
+            background: linear-gradient(to right, #F7F3EB, var(--putih));
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .badge {
+            background-color: var(--cream-hangat);
+            color: var(--coklat-tua);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .hero-text h1 {
+            font-size: 45px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            color: var(--coklat-susu);
+        }
+
+        .hero-text p {
+            color: var(--abu-abu);
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background-color: var(--coklat-susu);
+            color: var(--putih);
+            padding: 14px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--coklat-tua);
+        }
+
+        .hero-image {
+            flex: 1;
+            height: 380px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(74, 53, 37, 0.1);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* KATALOG PRODUK */
+        .products-section {
+            padding: 60px 8%;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--putih);
+            border: 1px solid rgba(230, 213, 184, 0.4);
+            border-radius: 16px;
+            overflow: hidden;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(74, 53, 37, 0.08);
+        }
+
+        .product-img-container {
+            background-color: var(--cream-muda);
+            height: 180px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .product-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-category {
+            font-size: 12px;
+            color: var(--abu-abu);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--coklat-susu);
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            background-color: var(--cream-muda);
+            border: 1px solid var(--cream-hangat);
+            color: var(--coklat-tua);
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--coklat-susu);
+            color: var(--putih);
+            border-color: var(--coklat-susu);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--coklat-tua);
+            color: var(--putih);
+            padding: 40px 8%;
+            text-align: center;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">Sembako<span>Iffay.</span></div>
+        <ul class="nav-links">
+            <li><a href="#">Beranda</a></li>
+            <li><a href="#">Bahan Kue</a></li>
+            <li><a href="#">Kategori</a></li>
+            <li><a href="#">Tentang Kami</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="cart-btn" onclick="cekKeranjang()">
+                🛒 <span class="cart-count" id="count-display">0</span>
+            </button>
+            <a href="#" class="login-btn">Masuk</a>
+        </div>
+    </nav>
+
+    <!-- HERO / BANNER UTAMA -->
+    <section class="hero">
+        <div class="hero-text">
+            <span class="badge">Spesialis Bahan Kue & Pastry</span>
+            <h1>Rahasia Kue Lezat Mulai dari <span>Bahan Premium</span></h1>
+            <p>Toko Sembako Iffay menyediakan mentega, tepung, coklat, dan ragi berkualitas tinggi untuk hasil baking buatan Anda yang sempurna dan anti-gagal.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-primary">Mulai Belanja</a>
+            </div>
+        </div>
+        <!-- FOTO BANNER BESAR -->
+        <div class="hero-image">
+            <img src="https://www.bee.id/wp-content/uploads/2022/10/penataan-rapi-toko-sembako-modern.jpg" alt="Baking Banner Sembako Iffay">
+        </div>
+    </section>
+
+    <!-- KATALOG PRODUK BAHAN KUE -->
+    <section class="products-section">
+        <h2 class="section-title">Produk Terlaris</h2>
+        
+        <div class="product-grid">
+            <!-- Produk 1 -->
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.Ussc1u6qyiVFG6vl9JKmSgHaE9?pid=Api&P=0&h=180" alt="Tepung Terigu">
+                </div>
+                <div class="product-category">Tepung</div>
+                <div class="product-title">Tepung Terigu Cakra Kembar 1kg</div>
+                <div class="product-price">Rp 14.500</div>
+                <button class="add-to-cart-btn" onclick="tambahItem()">+ Keranjang</button>
+            </div>
+
+            <!-- Produk 2 -->
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?q=80&w=500&auto=format&fit=crop" alt="Mentega Butter">
+                </div>
+                <div class="product-category">Mentega</div>
+                <div class="product-title">Butter Anchor Unsalted 250g</div>
+                <div class="product-price">Rp 48.000</div>
+                <button class="add-to-cart-btn" onclick="tambahItem()">+ Keranjang</button>
+            </div>
+
+            <!-- Produk 3 -->
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.VeVdBK9dzHdUR6Lcadl1fwHaHa?pid=Api&P=0&h=180" alt="Coklat Batang">
+                </div>
+                <div class="product-category">Coklat</div>
+                <div class="product-title">Colatta Dark Compound Chocolate</div>
+                <div class="product-price">Rp 52.000</div>
+                <button class="add-to-cart-btn" onclick="tambahItem()">+ Keranjang</button>
+            </div>
+
+            <!-- Produk 4 -->
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.f_Yv2su69uIWjlSHb-5R0QHaHa?pid=Api&P=0&h=180" alt="Ragi dan Pengembang">
+                </div>
+                <div class="product-category">Pengembang</div>
+                <div class="product-title">Fermipan Ragi Kering Instant</div>
+                <div class="product-price">Rp 23.500</div>
+                <button class="add-to-cart-btn" onclick="tambahItem()">+ Keranjang</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Toko Sembako Iffay - Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <!-- 🕹️ KODE JAVASCRIPT INTERNAL -->
+    <script>
+        let jumlahKeranjang = 0;
+
+        function tambahItem() {
+            jumlahKeranjang++;
+            document.getElementById('count-display').innerText = jumlahKeranjang;
+            alert("Bahan kue berhasil dimasukkan ke keranjang!");
+        }
+
+        function cekKeranjang() {
+            alert("Keranjang belanja Anda berisi: " + jumlahKeranjang + " item.");
+        }
+    </script>
+</body>
+</html>
